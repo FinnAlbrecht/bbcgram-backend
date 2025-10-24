@@ -1,0 +1,56 @@
+
+
+### Sign up
+
+POST http://localhost:8080/auth/signup
+Content-Type: application/json
+
+{
+  "email": "useer@bbcag.ch",
+  "username": "user",
+  "password": "user1234"
+}
+
+### Sign in
+POST http://localhost:8080/auth/signin
+Content-Type: application/json
+
+{
+  "email": "useer@bbcag.ch",
+  "password": "user1234"
+}
+
+> {%
+    client.global.set("auth_token", response.body.accessToken);
+%}
+
+
+### Get all posts
+
+GET http://localhost:8080/posts
+Authorization: Bearer {{auth_token}}
+
+
+### Post a new post
+
+POST http://localhost:8080/posts
+Content-Type: application/json
+Authorization: Bearer {{auth_token}}
+
+{
+  "personId": 26,
+  "content": "This is a test post content",
+  "picture": "https://fakeimg.pl/600x400?text=test"
+}
+###
+
+
+POST http://localhost:8080/comments
+Content-Type: application/json
+Authorization: Bearer {{auth_token}}
+
+{
+  "personId": 26,
+  "content": "This is a test post content",
+  "picture": "https://fakeimg.pl/600x400?text=test"
+}

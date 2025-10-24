@@ -1,0 +1,10 @@
+### Insert Review
+POST http://localhost:8080/reviews
+Content-Type: application/json
+Authorization: Bearer {{auth_token}}
+
+{
+  "title": "Gut",
+  "text": "Es ist ein gutes product",
+  "stars": "4"
+}

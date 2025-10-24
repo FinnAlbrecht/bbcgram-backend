@@ -1,0 +1,145 @@
+### Create a new person
+### Sign up
+POST http://localhost:8080/auth/signup
+Content-Type: application/json
+
+{
+  "email": "ivan@bbcag.ch",
+  "username": "Ivan",
+  "password": "12345678"
+}
+
+### Sign in
+POST http://localhost:8080/auth/signin
+Content-Type: application/json
+
+{
+  "email": "ivan@bbcag.ch",
+  "password": "12345678"
+}
+
+> {%
+    client.global.set("auth_token", response.body.accessToken);
+%}
+
+### Sign in as user
+POST http://localhost:8080/auth/signin
+Content-Type: application/json
+#Authorization: Bearer {{auth_token}}
+
+
+{
+  "email": "user@bbcag.ch",
+  "password": "user1234"
+}
+
+> {%
+    client.global.set("auth_token", response.body.accessToken);
+%}
+
+### Sign in as admin
+POST http://localhost:8080/auth/signin
+Content-Type: application/json
+Authorization: Bearer {{auth_token}}
+
+{
+  "email": "ivam@bbcag.ch",
+  "password": "12345678"
+}
+
+> {%
+    client.global.set("auth_token", response.body.accessToken);
+%}
+
+###
+
+POST http://localhost:8080/likes
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "userId": 3,
+  "createdAt": "12.12.2323",
+  "postId": 1
+}
+
+###
+
+GET http://localhost:8080/likes
+Authorization: Bearer {{auth_token}}
+
+####
+
+
+
+###
+GET http://localhost:8080/posts/user/1
+Authorization: Bearer {{auth_token}}
+
+###
+
+POST http://localhost:8080/posts
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3MjAwOTIyNjEsInN1YiI6Iml2YW5ubkBiYmNhZy5jaCIsInNjb3BlIjoiQURNSU4ifQ.MInholELKlnaR1W-wP80XNvPO-e_5owJOjJtx6ca0dk
+
+{
+  "personId": 26,
+  "content": "This is a test post content",
+  "picture": "https://fakeimg.pl/600x400?text=test"
+}
+
+###
+POST http://localhost:8080/auth/signup
+Content-Type: application/json
+
+{
+  "email": "ivan@bbcag.ch",
+  "username": "Ivan",
+  "password": "12345678"
+}
+
+### followers
+POST http://localhost:8080/persons/followed
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "followerId": 1,
+  "followedUserId": 2
+}
+
+### followers
+DELETE http://localhost:8080/persons/followed
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "followerId": 1,
+  "followedUserId": 2
+}
+
+### Sign in
+POST http://localhost:8080/auth/signin
+Content-Type: application/json
+
+{
+  "email": "tester@tester.com",
+  "password": "123456789"
+}
+
+> {%
+    client.global.set("auth_token", response.body.accessToken);
+%}
+
+
+
+
+### followers
+GET http://localhost:8080/persons/followed
+Authorization: Bearer {{auth_token}}
+Content-Type: application/json
+
+{
+  "followerId": 1,
+  "followedUserId": 2
+}
